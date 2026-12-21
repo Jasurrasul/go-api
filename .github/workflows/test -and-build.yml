@@ -29,3 +29,15 @@ jobs:
       - run: go vet ./...
 
       - run: go test -race ./...
+
+
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build Docker image
+        run: docker build -t go-api .
